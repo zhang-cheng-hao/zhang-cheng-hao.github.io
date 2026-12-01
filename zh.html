@@ -22,8 +22,6 @@ permalink: /zh/
             </div>
         </div>
 
-        {% include widgets/experience_card.html %}
-
         {% include widgets/internship_card.html %}
 
         {% if site.data.display.homepage.show_news %}
@@ -42,6 +40,8 @@ permalink: /zh/
         %}
         {% endif %}
 
+        {% include widgets/experience_card.html %}
+
         <div class="row mt-3">
             <div class="col">
                 <div class="card border-0 shadow-sm bg-white">
@@ -50,11 +50,11 @@ permalink: /zh/
 	                        <div class="row">
 	                            <div class="col-md-6 mb-3">
 	                                <h6>Agentic RAG</h6>
-	                                <p class="small mb-0 text-muted">面向复杂知识任务构建可自主检索、核验证据、处理冲突并主动停止的长程 Agent。</p>
+	                                <p class="small mb-0 text-muted">针对多跳证据缺失与噪声，研究迭代检索、原子声明整理和证据核验，提高复杂知识题的解答质量。</p>
 	                            </div>
 	                            <div class="col-md-6 mb-3">
 	                                <h6>大模型后训练</h6>
-	                                <p class="small mb-0 text-muted">围绕 SFT/GRPO、轨迹构造、奖励设计、大模型评测与误差分析，优化模型能力与工具行为。</p>
+	                                <p class="small mb-0 text-muted">围绕置信度校准、错题回捞、训练数据构造与奖励设计，结合 SFT/RL 改进模型能力。</p>
 	                            </div>
 	                            <div class="col-md-6 mb-3 mb-md-0">
 	                                <h6>检索与推荐</h6>

@@ -25,15 +25,14 @@ short_bio: >-
   </p>
   <p>
     My research and engineering work focuses on <strong>LLM post-training and
-    retrieval augmentation</strong>, including Agentic RAG, SFT/GRPO, model
-    evaluation and error analysis, and distributed training-system
-    optimization.
+    agents</strong>: identifying model failures, constructing reliable training
+    data, and improving reasoning and tool use through SFT and RL.
   </p>
   <p class="mb-0">
-    During internships at Alibaba Qwen and Kuaishou, I worked on long-horizon
-    Agentic RAG, LLM post-training, multimodal recommendation representations,
-    and generative recommendation, with an emphasis on building accurate,
-    reliable, and efficient LLM systems.
+    At Alibaba Qwen, I worked on confidence-based error mining and offline
+    Agentic Search for knowledge-intensive question answering. At Kuaishou,
+    I worked on multimodal retrieval and user-profile compression.
+    Across these projects, I focus on accuracy, evaluation, and training efficiency.
   </p>
 
 short_bio_zh: >-
@@ -41,12 +40,12 @@ short_bio_zh: >-
     我是清华大学软件学院软件工程硕士研究生，预计 2027 年毕业，本科同样就读于清华大学软件学院。
   </p>
   <p>
-    我的研究与工程实践聚焦<strong>大模型后训练与检索增强</strong>，主要包括 Agentic RAG、SFT/GRPO、
-    大模型评测与误差分析，以及分布式训练系统优化。
+    我的研究与工程实践聚焦<strong>大模型后训练与 Agent</strong>：从真实错误中发现模型短板，
+    构造可靠训练数据，通过 SFT 与强化学习改进解题和工具使用能力。
   </p>
   <p class="mb-0">
-    曾在阿里巴巴千问事业部和快手基础大模型与应用部实习，开展长耗时 Agentic RAG、大模型后训练、
-    多模态推荐表征与生成式推荐相关工作，关注大模型系统的准确性、可靠性与运行效率。
+    曾在阿里巴巴千问事业部负责置信度错题回捞与离线 Agentic Search，在快手基础大模型与应用部
+    开展多模态检索与用户画像压缩。关注模型准确性、评估可靠性与训练效率。
   </p>
 
 portrait_url: /assets/images/photos/portrait.jpg
@@ -80,11 +79,14 @@ education_zh:
 internships:
 - company: Alibaba | Qwen
   role: LLM Algorithm Intern
-  date: Jun. 2026 - Aug. 2026
+  date: Jun. 2026 - Nov. 2026
   highlights:
-  - title: "Long-horizon Agentic RAG for complex knowledge questions:"
+  - title: "Confidence-based error mining:"
     text: >-
-      Addressed fragmented criteria and misleading evidence in single-pass RAG. Responsible for POC validation and solution development; redesigned the pipeline as an agent that autonomously searches, verifies evidence, and stops, and designed a Source-Aware Agent Loop for tool calls, evidence conflicts, and stopping. On Qwen3.6-35B-A3B, accuracy improved from 85.23% to 89.26% (+4.03pp).
+      Trained the business QA model with RL to estimate the correctness of its own answer, enabling error mining in a single inference pass. Compared trajectory-level and question-level supervision, and separated answer and confidence rewards by token segment. Responsible for error mining and offline solving in the data-improvement pipeline; subsequent continual learning was handled by teammates.
+  - title: "Offline Agentic Search and evidence organization:"
+    text: >-
+      Addressed missing multi-hop evidence and noisy retrieval with iterative search and query-conditioned evidence organization: decomposing passages into source-grounded claims, filtering, merging, and connecting evidence. Paired offline answers with online answers for GSB-based training-data selection. In the existing Agentic RAG evaluation on Qwen3.6-35B-A3B, accuracy improved from 85.23% to 89.26% (+4.03pp).
   - title: "Agent post-training, evaluation, and continuous iteration:"
     text: >-
       Diagnosed tool-behavior collapse caused by direct RL and restored tool use with SFT on teacher trajectories. For sparse GRPO signals, built a loop of closed-book screening, multi-angle rollout stratification, failure attribution, and question synthesis, with continuous evaluation across correctness, tool behavior, latency, and bad cases. Final accuracy reached 91.95%, while agent latency decreased from 19.49s to 12.23s.
@@ -105,11 +107,14 @@ internships:
 internships_zh:
 - company: 阿里巴巴｜千问事业部
   role: 大模型算法实习生
-  date: 2026.06 - 2026.08
+  date: 2026.06 - 2026.11
   highlights:
-  - title: "复杂知识题的长耗时 Agentic RAG："
+  - title: "置信度训练与错题回捞："
     text: >-
-      面向单次 RAG 难以覆盖分散判据、错误证据易带偏推理的问题，负责长耗时解题 Agent 的 POC 验证与方案开发；将单轮生成重构为可自主检索、核验证据并主动停止的 Agent，设计 Source-Aware Agent Loop 管理工具调用、证据冲突与停止策略。在 Qwen3.6-35B-A3B 上，准确率由 85.23% 提升至 89.26%（+4.03pp）。
+      对业务解题模型进行 RL 置信度校准，在单次推理中输出答案与置信度，用于筛选疑似错题；对照轨迹级与题目级监督，将答案与置信度奖励分段作用于对应 token。负责数据迭代链路中的错题回捞与离线求解，后续持续学习由团队其他同学负责。
+  - title: "离线 Agentic Search 与证据整理："
+    text: >-
+      针对多跳证据不足与检索结果混杂，设计迭代搜索和面向问题的证据整理：将资料拆为可回查的原子声明，过滤、去重并连接互补证据；将离线解答与线上答案做 GSB 比较，筛选训练数据。既有 Agentic RAG 评测中，Qwen3.6-35B-A3B 准确率由 85.23% 提升至 89.26%（+4.03pp）。
   - title: "Agent 后训练、评测与持续迭代："
     text: >-
       定位直接 RL 引发的工具行为塌缩，以教师正确轨迹 SFT 恢复工具使用；针对 GRPO 信号稀疏，搭建“盲答筛题—多角度 Rollout 分层—失败归因与题目合成”闭环，并按正确性、工具行为、时延与 Bad Case 持续评测迭代。最终解题准确率达到 91.95%，Agent 时延由 19.49s 降至 12.23s。

@@ -13,10 +13,6 @@ lang: en
 
         {% include widgets/profile_card_bio_only.html %}
 
-        {% if site.data.display.homepage.show_experience %}
-            {% include widgets/experience_card.html %}
-        {% endif %}
-
         {% include widgets/internship_card.html %}
 
         {% if site.data.display.homepage.show_news %}
@@ -35,6 +31,10 @@ lang: en
         %}
         {% endif %}
 
+        {% if site.data.display.homepage.show_experience %}
+            {% include widgets/experience_card.html %}
+        {% endif %}
+
         <div class="row mt-3">
             <div class="col">
                 <div class="card border-0 shadow-sm bg-white">
@@ -43,11 +43,11 @@ lang: en
 	                        <div class="row">
 	                            <div class="col-md-6 mb-3">
 	                                <h6>Agentic RAG</h6>
-	                                <p class="small mb-0 text-muted">Building long-horizon agents that search, verify evidence, resolve conflicts, and stop appropriately for complex knowledge tasks.</p>
+	                                <p class="small mb-0 text-muted">Improving knowledge-intensive QA through iterative retrieval, source-grounded claim organization, and evidence verification.</p>
 	                            </div>
 	                            <div class="col-md-6 mb-3">
 	                                <h6>LLM Post-Training</h6>
-	                                <p class="small mb-0 text-muted">Improving model capabilities and tool use through SFT/GRPO, trajectory construction, reward design, model evaluation, and error analysis.</p>
+	                                <p class="small mb-0 text-muted">Improving model capabilities with confidence calibration, error mining, training-data construction, reward design, and SFT/RL.</p>
 	                            </div>
 	                            <div class="col-md-6 mb-3 mb-md-0">
 	                                <h6>Retrieval & Recommendation</h6>
