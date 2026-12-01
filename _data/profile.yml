@@ -29,8 +29,8 @@ short_bio: >-
     data, and improving reasoning and tool use through SFT and RL.
   </p>
   <p class="mb-0">
-    At Alibaba Qwen, I worked on confidence-based error mining and offline
-    Agentic Search for knowledge-intensive question answering. At Kuaishou,
+    At Alibaba Qwen, I worked on model self-improvement for photo-based
+    question answering, focusing on confidence training and offline Agentic Search. At Kuaishou,
     I worked on multimodal retrieval and user-profile compression.
     Across these projects, I focus on accuracy, evaluation, and training efficiency.
   </p>
@@ -44,7 +44,7 @@ short_bio_zh: >-
     构造可靠训练数据，通过 SFT 与强化学习改进解题和工具使用能力。
   </p>
   <p class="mb-0">
-    曾在阿里巴巴千问事业部负责置信度错题回捞与离线 Agentic Search，在快手基础大模型与应用部
+    曾在阿里巴巴千问事业部参与拍照解题模型自进化，负责置信度训练与离线 Agentic Search；在快手基础大模型与应用部
     开展多模态检索与用户画像压缩。关注模型准确性、评估可靠性与训练效率。
   </p>
 
@@ -81,18 +81,18 @@ internships:
   role: LLM Algorithm Intern
   date: Jun. 2026 - Nov. 2026
   highlights:
-  - title: "Confidence-based error mining:"
+  - title: "Model self-improvement for photo-based QA (RSI):"
     text: >-
-      Trained the business QA model with RL to estimate the correctness of its own answer, enabling error mining in a single inference pass. Compared trajectory-level and question-level supervision, and separated answer and confidence rewards by token segment. Responsible for error mining and offline solving in the data-improvement pipeline; subsequent continual learning was handled by teammates.
-  - title: "Offline Agentic Search and evidence organization:"
+      Contributed to a pipeline that mines online errors, produces better offline solutions, and constructs training materials for model improvement and online validation. Owned confidence training and offline Agentic Search; subsequent continual learning was handled by teammates.
+  - title: "Error discovery through confidence training:"
     text: >-
-      Addressed missing multi-hop evidence and noisy retrieval with iterative search and query-conditioned evidence organization: decomposing passages into source-grounded claims, filtering, merging, and connecting evidence. Paired offline answers with online answers for GSB-based training-data selection. In the existing Agentic RAG evaluation on Qwen3.6-35B-A3B, accuracy improved from 85.23% to 89.26% (+4.03pp).
-  - title: "Agent post-training, evaluation, and continuous iteration:"
+      Used RL to calibrate the QA model's confidence in its own answers, enabling suspected-error mining in a single inference pass. Compared trajectory-level and question-level supervision and applied correctness and confidence rewards to their respective token segments to limit interference with answering.
+  - title: "Offline solving and training-material construction:"
     text: >-
-      Diagnosed tool-behavior collapse caused by direct RL and restored tool use with SFT on teacher trajectories. For sparse GRPO signals, built a loop of closed-book screening, multi-angle rollout stratification, failure attribution, and question synthesis, with continuous evaluation across correctness, tool behavior, latency, and bad cases. Final accuracy reached 91.95%, while agent latency decreased from 19.49s to 12.23s.
-  - title: "Heterogeneous RL training optimization:"
+      Built iterative Agentic Search with query-conditioned evidence organization to address missing multi-hop evidence and noisy retrieval. Decomposed passages into source-grounded claims, filtered and merged evidence, and connected complementary claims. Used pairwise GSB evaluation against online answers to select better solutions, while organizing knowledge missed by online RAG into learning materials. In existing Agent experiments, accuracy improved from 85.23% to 89.26% and reached 91.95% after further post-training; latency decreased from 19.49s to 12.23s.
+  - title: "Training-system support:"
     text: >-
-      Modified the verl fully-async pipeline for the different workloads of policy updates and rollouts, with L20X/H20 device pools and direct NCCL weight transfer. On 32 GPUs (2+2 nodes), average step time decreased from 280s to 116s, improving throughput by 2.41×.
+      Optimized the verl fully-async pipeline with separate L20X/H20 pools for policy updates and rollouts and direct NCCL weight transfer. On 32 GPUs (2+2 nodes), average step time decreased from 280s to 116s, improving throughput by 2.41×.
 - company: Kuaishou | Foundation Models & Applications
   role: LLM Algorithm Intern
   date: Jan. 2026 - Jun. 2026
@@ -109,18 +109,18 @@ internships_zh:
   role: 大模型算法实习生
   date: 2026.06 - 2026.11
   highlights:
-  - title: "置信度训练与错题回捞："
+  - title: "拍照解题模型自进化（RSI）："
     text: >-
-      对业务解题模型进行 RL 置信度校准，在单次推理中输出答案与置信度，用于筛选疑似错题；对照轨迹级与题目级监督，将答案与置信度奖励分段作用于对应 token。负责数据迭代链路中的错题回捞与离线求解，后续持续学习由团队其他同学负责。
-  - title: "离线 Agentic Search 与证据整理："
+      参与“线上错题发现—离线求解与逐对评判—训练材料构建—模型训练与线上验证”的数据迭代链路，负责置信度训练和离线 Agentic Search 两个核心环节，后续持续学习由团队其他同学负责。
+  - title: "错题发现：置信度训练"
     text: >-
-      针对多跳证据不足与检索结果混杂，设计迭代搜索和面向问题的证据整理：将资料拆为可回查的原子声明，过滤、去重并连接互补证据；将离线解答与线上答案做 GSB 比较，筛选训练数据。既有 Agentic RAG 评测中，Qwen3.6-35B-A3B 准确率由 85.23% 提升至 89.26%（+4.03pp）。
-  - title: "Agent 后训练、评测与持续迭代："
+      通过 RL 校准解题模型对自身答案正确性的置信度，在单次推理中完成作答与疑似错题筛选；对照轨迹级与题目级监督，将正确性与置信度奖励分别作用于对应 token，减少校准任务对解题能力的干扰。
+  - title: "离线求解与材料构建：Agentic Search"
     text: >-
-      定位直接 RL 引发的工具行为塌缩，以教师正确轨迹 SFT 恢复工具使用；针对 GRPO 信号稀疏，搭建“盲答筛题—多角度 Rollout 分层—失败归因与题目合成”闭环，并按正确性、工具行为、时延与 Bad Case 持续评测迭代。最终解题准确率达到 91.95%，Agent 时延由 19.49s 降至 12.23s。
-  - title: "异构 RL 训练系统优化："
+      针对多跳证据不足与检索结果混杂，构建迭代搜索与面向问题的证据整理，将资料拆为可回查的原子声明，过滤、去重并连接互补证据；通过 GSB 逐对比较离线解答与线上原答案，筛选优胜解答，并将线上 RAG 未覆盖的知识整理为学习材料。既有 Agent 实验中，准确率由 85.23% 提升至 89.26%，进一步后训练后达到 91.95%；时延由 19.49s 降至 12.23s。
+  - title: "训练系统支撑："
     text: >-
-      针对策略更新与 Rollout 的负载差异，改造 verl fully-async 链路，实现 L20X/H20 按卡型分池调度与 NCCL 权重直传；32 卡（2+2 节点）下平均单步耗时由 280s 降至 116s，吞吐提升 2.41×。
+      改造 verl fully-async 链路，实现策略更新与 Rollout 的 L20X/H20 分池调度及 NCCL 权重直传；32 卡（2+2 节点）下平均单步耗时由 280s 降至 116s，吞吐提升 2.41×。
 - company: 快手｜基础大模型与应用部
   role: 大模型算法实习生
   date: 2026.01 - 2026.06
