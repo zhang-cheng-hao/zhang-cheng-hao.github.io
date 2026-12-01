@@ -1,7 +1,8 @@
 ---
 title: "DecoEvo: Score-Decoupled Co-Evolution of Solver and Rubric-Generator Skills in Text Space"
-date: 2026-12-01 00:02:00 +0800
+date: 2026-12-01 00:03:00 +0800
 selected: true
+cover: /assets/images/covers/decoevo-aaai-2027.png
 pub: "AAAI Conference on Artificial Intelligence (AAAI)"
 pub_date: "2027"
 pub_last: "(sixth author: Chenghao Zhang)"

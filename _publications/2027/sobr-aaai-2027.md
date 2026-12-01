@@ -1,6 +1,6 @@
 ---
 title: "SoBR: Scaling Annotation-Free Code Retriever Training Beyond the Memory Wall"
-date: 2026-08-23 00:02:00 +0800
+date: 2026-12-01 00:05:00 +0800
 selected: true
 cover: /assets/images/covers/sobr-aaai-2027.png
 pub: "AAAI Conference on Artificial Intelligence (AAAI)"

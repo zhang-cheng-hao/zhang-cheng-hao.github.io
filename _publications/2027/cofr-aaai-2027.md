@@ -1,7 +1,8 @@
 ---
 title: "Localize, Then Explore: Contrast-Guided Fork Resampling for RL with Verifiable Rewards"
-date: 2026-12-01 00:03:00 +0800
+date: 2026-12-01 00:04:00 +0800
 selected: true
+cover: /assets/images/covers/cofr-aaai-2027.png
 pub: "AAAI Conference on Artificial Intelligence (AAAI)"
 pub_date: "2027"
 pub_last: "(first author)"
