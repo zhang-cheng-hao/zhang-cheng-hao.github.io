@@ -80,6 +80,9 @@ internships:
 - company: Alibaba | Qwen
   role: LLM Algorithm Intern
   date: Jun. 2026 - Nov. 2026
+  project_image: /assets/images/projects/qwen-model-self-improvement.svg
+  project_image_alt: "Model self-improvement pipeline: confidence-based error discovery, offline Agentic Search, and training feedback."
+  project_image_caption: "Model self-improvement for photo-based QA · Click to enlarge"
   highlights:
   - title: "Model self-improvement for photo-based QA (RSI):"
     text: >-
@@ -108,6 +111,9 @@ internships_zh:
 - company: 阿里巴巴｜千问事业部
   role: 大模型算法实习生
   date: 2026.06 - 2026.11
+  project_image: /assets/images/projects/qwen-model-self-improvement.svg
+  project_image_alt: "拍照解题模型自进化：置信度错题发现、离线 Agentic Search、训练材料构建与回流。"
+  project_image_caption: "拍照解题模型自进化 · 点击查看大图"
   highlights:
   - title: "拍照解题模型自进化（RSI）："
     text: >-

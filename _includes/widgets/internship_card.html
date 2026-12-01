@@ -27,6 +27,14 @@
                         </li>
                         {% endfor %}
                     </ul>
+                    {% if item.project_image %}
+                    <figure class="mt-3 mb-0">
+                        <a href="{{ item.project_image | relative_url }}" target="_blank" rel="noopener" aria-label="{{ item.project_image_caption | escape }}">
+                            <img src="{{ item.project_image | relative_url }}" alt="{{ item.project_image_alt | escape }}" width="1672" height="941" loading="lazy" class="img-fluid w-100" style="height: auto;">
+                        </a>
+                        <figcaption class="small text-muted text-center mt-2">{{ item.project_image_caption }}</figcaption>
+                    </figure>
+                    {% endif %}
                 </div>
                 {% endfor %}
             </div>
